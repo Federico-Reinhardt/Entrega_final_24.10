@@ -1,0 +1,92 @@
+<div class="products-header">
+  <h1>Catálogo de Productos</h1>
+
+  <div class="filters">
+    <form id="filterForm" method="GET" action="/products">
+      <div class="filter-group">
+        <label for="query">Categoría:</label>
+        <input type="text" id="query" name="query" value="{{query}}" placeholder="Ej: electronics">
+      </div>
+
+      <div class="filter-group">
+        <label for="sort">Ordenar por precio:</label>
+        <select id="sort" name="sort">
+          <option value="">Sin orden</option>
+          <option value="asc" {{#if (eq sort 'asc')}}selected{{/if}}>Menor a mayor</option>
+          <option value="desc" {{#if (eq sort 'desc')}}selected{{/if}}>Mayor a menor</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="limit">Productos por página:</label>
+        <select id="limit" name="limit">
+          <option value="5" {{#if (eq limit '5')}}selected{{/if}}>5</option>
+          <option value="10" {{#if (eq limit '10')}}selected{{/if}}>10</option>
+          <option value="20" {{#if (eq limit '20')}}selected{{/if}}>20</option>
+        </select>
+      </div>
+
+      <button type="submit" class="btn btn-primary">Aplicar Filtros</button>
+      <a href="/products" class="btn btn-secondary">Limpiar</a>
+    </form>
+  </div>
+</div>
+
+<div class="products-grid">
+  {{#if products}}
+    {{#each products}}
+      <div class="product-card">
+        {{#if this.thumbnails.[0]}}
+          <img src="{{this.thumbnails.[0]}}" alt="{{this.title}}" class="product-image">
+        {{else}}
+          <div class="product-image-placeholder">Sin imagen</div>
+        {{/if}}
+
+        <div class="product-info">
+          <h3>{{this.title}}</h3>
+          <p class="product-category">{{this.category}}</p>
+          <p class="product-price">${{this.price}}</p>
+          <p class="product-stock">Stock: {{this.stock}}</p>
+          <p class="product-status">
+            {{#if this.status}}
+              <span class="badge badge-success">Disponible</span>
+            {{else}}
+              <span class="badge badge-danger">No disponible</span>
+            {{/if}}
+          </p>
+
+          <div class="product-actions">
+            <a href="/products/{{this._id}}" class="btn btn-info">Ver Detalles</a>
+            <button class="btn btn-primary add-to-cart" data-product-id="{{this._id}}">
+              Agregar al Carrito
+            </button>
+          </div>
+        </div>
+      </div>
+    {{/each}}
+  {{else}}
+    <p class="no-products">No se encontraron productos.</p>
+  {{/if}}
+</div>
+
+<div class="pagination">
+  <div class="pagination-info">
+    <p>Página {{page}} de {{totalPages}}</p>
+  </div>
+
+  <div class="pagination-links">
+    {{#if hasPrevPage}}
+      <a href="{{prevLink}}" class="btn btn-secondary">Anterior</a>
+    {{else}}
+      <button class="btn btn-secondary" disabled>Anterior</button>
+    {{/if}}
+
+    <span class="page-number">{{page}}</span>
+
+    {{#if hasNextPage}}
+      <a href="{{nextLink}}" class="btn btn-secondary">Siguiente</a>
+    {{else}}
+      <button class="btn btn-secondary" disabled>Siguiente</button>
+    {{/if}}
+  </div>
+</div>

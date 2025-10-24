@@ -1,0 +1,70 @@
+<div class="cart-container">
+  <h1>Carrito de Compras</h1>
+  <p class="cart-id">ID del Carrito: {{cartId}}</p>
+
+  {{#if hasProducts}}
+    <div class="cart-items">
+      {{#each products}}
+        <div class="cart-item" data-product-id="{{this.product._id}}">
+          <div class="cart-item-image">
+            {{#if this.product.thumbnails.[0]}}
+              <img src="{{this.product.thumbnails.[0]}}" alt="{{this.product.title}}">
+            {{else}}
+              <div class="image-placeholder-small">Sin imagen</div>
+            {{/if}}
+          </div>
+
+          <div class="cart-item-info">
+            <h3>{{this.product.title}}</h3>
+            <p class="item-category">{{this.product.category}}</p>
+            <p class="item-code">Código: {{this.product.code}}</p>
+          </div>
+
+          <div class="cart-item-quantity">
+            <label>Cantidad:</label>
+            <div class="quantity-controls">
+              <button class="btn-quantity decrease" data-cart-id="{{../cartId}}" data-product-id="{{this.product._id}}" data-quantity="{{this.quantity}}">-</button>
+              <input type="number" class="quantity-input" value="{{this.quantity}}" min="1" readonly>
+              <button class="btn-quantity increase" data-cart-id="{{../cartId}}" data-product-id="{{this.product._id}}" data-quantity="{{this.quantity}}">+</button>
+            </div>
+          </div>
+
+          <div class="cart-item-price">
+            <p class="item-unit-price">Precio unitario: ${{this.product.price}}</p>
+            <p class="item-total-price">Subtotal: ${{multiply this.product.price this.quantity}}</p>
+          </div>
+
+          <div class="cart-item-actions">
+            <button class="btn btn-danger remove-from-cart" data-cart-id="{{../cartId}}" data-product-id="{{this.product._id}}">
+              Eliminar
+            </button>
+          </div>
+        </div>
+      {{/each}}
+    </div>
+
+    <div class="cart-summary">
+      <div class="cart-total">
+        <h2>Total: ${{total}}</h2>
+      </div>
+
+      <div class="cart-actions">
+        <button class="btn btn-danger clear-cart" data-cart-id="{{cartId}}">
+          Vaciar Carrito
+        </button>
+        <button class="btn btn-success">
+          Proceder al Pago
+        </button>
+      </div>
+    </div>
+  {{else}}
+    <div class="empty-cart">
+      <p>Tu carrito está vacío</p>
+      <a href="/products" class="btn btn-primary">Ver Productos</a>
+    </div>
+  {{/if}}
+
+  <div class="cart-navigation">
+    <a href="/products" class="btn btn-secondary">Continuar Comprando</a>
+  </div>
+</div>

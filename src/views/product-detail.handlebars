@@ -1,0 +1,57 @@
+<div class="product-detail">
+  <a href="/products" class="back-link">&larr; Volver a productos</a>
+
+  <div class="product-detail-container">
+    <div class="product-detail-image">
+      {{#if product.thumbnails.[0]}}
+        <img src="{{product.thumbnails.[0]}}" alt="{{product.title}}">
+      {{else}}
+        <div class="image-placeholder">Sin imagen</div>
+      {{/if}}
+    </div>
+
+    <div class="product-detail-info">
+      <h1>{{product.title}}</h1>
+      <p class="product-code">Código: {{product.code}}</p>
+
+      <div class="product-category-badge">
+        <span class="badge">{{product.category}}</span>
+      </div>
+
+      <p class="product-description">{{product.description}}</p>
+
+      <div class="product-price-section">
+        <span class="product-price-label">Precio:</span>
+        <span class="product-price-value">${{product.price}}</span>
+      </div>
+
+      <div class="product-stock-section">
+        <span class="product-stock-label">Stock disponible:</span>
+        <span class="product-stock-value">{{product.stock}} unidades</span>
+      </div>
+
+      <div class="product-status-section">
+        {{#if product.status}}
+          <span class="badge badge-success">Disponible</span>
+        {{else}}
+          <span class="badge badge-danger">No disponible</span>
+        {{/if}}
+      </div>
+
+      {{#if product.status}}
+        <div class="product-actions-detail">
+          <div class="quantity-selector">
+            <label for="quantity">Cantidad:</label>
+            <input type="number" id="quantity" name="quantity" value="1" min="1" max="{{product.stock}}">
+          </div>
+
+          <button class="btn btn-primary btn-large add-to-cart-detail" data-product-id="{{product._id}}">
+            Agregar al Carrito
+          </button>
+        </div>
+      {{else}}
+        <p class="unavailable-message">Este producto no está disponible actualmente.</p>
+      {{/if}}
+    </div>
+  </div>
+</div>
